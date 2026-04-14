@@ -1,0 +1,17 @@
+{
+  "name": "apple-screensaver",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "make-scr": "taskkill /f /im apple-screensaver.exe 2>nul & taskkill /f /im cargo.exe 2>nul & taskkill /f /im rustc.exe 2>nul & tauri build && node scripts/make-scr.js",
+    "test": "node src/main.test.js",
+    "test:rust": "taskkill /f /im apple-screensaver.exe 2>nul & cargo test --manifest-path src-tauri/Cargo.toml"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
